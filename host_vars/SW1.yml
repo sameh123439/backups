@@ -1,0 +1,42 @@
+hostname: SW1
+
+vlans:
+  - id: 31
+  - id: 32
+  - id: 33
+
+interfaces:
+  - name: Ethernet0/0
+    switchport:
+      mode: trunk
+      trunk:
+        allowed-vlans: "11-13,21-23,31-33,101-103"
+    shutdown: false
+
+  - name: Ethernet0/1
+    switchport:
+      mode: trunk
+      trunk:
+        allowed-vlans: "11-13,21-23,31-33,101-103"
+    shutdown: false
+
+  - name: Ethernet0/2
+    switchport:
+      mode: trunk
+      trunk:
+        allowed-vlans: "31-33,100-101"
+    shutdown: false
+
+  - name: Ethernet0/3
+    switchport:
+      mode: trunk
+      trunk:
+        allowed-vlans: "31-33,100,102"
+    shutdown: false
+
+  - name: Ethernet1/0
+    switchport:
+      mode: trunk
+      trunk:
+        allowed-vlans: "31-33,100-103"
+    shutdown: false 

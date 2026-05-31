@@ -1,0 +1,16 @@
+hostname: R1
+
+interfaces:
+  - name: Ethernet0/0
+    ip-address: 192.168.10.2
+    subnet-mask: 255.255.255.0
+    vrrp:
+      group: 1
+      virtual-ip: 192.168.10.254
+      priority: 90
+    shutdown: false
+
+  - name: Ethernet0/2
+    ip-address: 192.168.60.1
+    subnet-mask: 255.255.255.0
+    shutdown: false

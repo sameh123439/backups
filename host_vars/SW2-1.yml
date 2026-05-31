@@ -1,0 +1,27 @@
+hostname: SW2-1
+
+vlans:
+  - id: 21
+  - id: 22
+  - id: 23
+
+spanning_tree:
+  mode: rapid-pvst
+  vlan_priorities:
+    - vlan: 1
+      priority: 20480
+
+interfaces:
+  - name: Ethernet0/0
+    switchport:
+      mode: trunk
+      trunk:
+        allowed-vlans: "21-23"
+    shutdown: false
+
+  - name: Ethernet0/1
+    switchport:
+      mode: trunk
+      trunk:
+        allowed-vlans: "21-23"
+    shutdown: false

@@ -1,0 +1,36 @@
+hostname: SW2-3
+
+vlans:
+  - id: 21
+  - id: 22
+  - id: 23
+  - id: 150
+
+interfaces:
+  - name: Ethernet0/0
+    switchport:
+      mode: trunk
+      trunk:
+        allowed-vlans: "21-23,150"
+    shutdown: false
+
+  - name: Ethernet0/1
+    switchport:
+      mode: trunk
+      trunk:
+        allowed-vlans: "21"
+    shutdown: false
+
+  - name: Ethernet0/2
+    switchport:
+      mode: trunk
+      trunk:
+        allowed-vlans: "22"
+    shutdown: false
+
+  - name: Ethernet0/3
+    switchport:
+      mode: trunk
+      trunk:
+        allowed-vlans: "23"
+    shutdown: false

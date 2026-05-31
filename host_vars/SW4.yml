@@ -1,0 +1,27 @@
+hostname: SW4
+
+vlans:
+  - id: 21
+  - id: 22
+  - id: 23
+
+spanning-tree:
+  mode: rapid-pvst
+  vlan-priorities:
+    - vlan: 1
+      priority: 16384
+
+interfaces:
+  - name: Ethernet0/0
+    switchport:
+      mode: trunk
+      trunk:
+        allowed-vlans: 21-23
+    shutdown: false
+
+  - name: Ethernet0/1
+    switchport:
+      mode: trunk
+      trunk:
+        allowed-vlans: 21-23
+    shutdown: false

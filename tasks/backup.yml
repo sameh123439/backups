@@ -1,0 +1,25 @@
+---
+- name: Get running config
+  cisco.ios.ios_command:
+    commands:
+      - show running-config
+  register: config
+
+- name: Save backup locally
+  copy:
+    content: "{{ config.stdout[0] }}"
+    dest: "backups/{{ inventory_hostname }}.cfg"
+  delegate_to: localhost
+  
+- name: Git add
+  command: git add .
+  delegate_to: localhost
+
+- name: Git commit
+  command: git commit -m "Auto Backup"
+  delegate_to: localhost
+  ignore_errors: yes
+
+- name: Git push
+  command: git push origin main
+  delegate_to: localhost

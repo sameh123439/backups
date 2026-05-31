@@ -1,0 +1,72 @@
+
+- name: Set hostname
+  cisco.ios.ios_config:
+    lines:
+      - "hostname {{ hostname }}"
+
+
+- name: Configure switch interfaces
+  cisco.ios.ios_config:
+    parents: "interface {{ item.name }}"
+    lines: "{{ interface_commands }}"
+  vars:
+    interface_commands: >-
+      {{
+        ['switchport trunk encapsulation dot1q',
+         'switchport mode trunk',
+         'switchport trunk allowed vlan ' ~ item.switchport.trunk['allowed-vlans']]
+        if item.switchport.mode == 'trunk'
+        else
+        ['switchport mode access',
+         'switchport access vlan ' ~ item.switchport.access.vlan|string]
+      }}
+  loop: "{{ interfaces }}"
+  when: item.switchport is defined
+  
+- name: Configure spanning tree mode
+  cisco.ios.ios_config:
+    lines:
+      - "spanning-tree mode {{ spanning_tree.mode }}"
+  when: spanning_tree is defined
+
+- name: Configure spanning tree priority
+  cisco.ios.ios_config:
+    lines:
+      - "spanning-tree vlan {{ item.vlan }} priority {{ item.priority }}"
+  when: spanning_tree.vlan_priorities is defined
+  loop: "{{ spanning_tree.vlan_priorities }}"
+
+- name: Configure VRRP
+  cisco.ios.ios_config:
+    parents: "interface {{ item.name }}"
+    lines:
+      - "vrrp {{ item.vrrp.group }} ip {{ item.vrrp['virtual-ip'] }}"
+      - "vrrp {{ item.vrrp.group }} priority {{ item.vrrp.priority }}"
+  when: item.vrrp is defined
+  loop: "{{ interfaces }}"
+
+
+- name: Configure VLANs
+  cisco.ios.ios_config:
+    lines:
+      - "vlan {{ item.id }}"
+  when: vlans is defined
+  loop: "{{ vlans }}"
+
+- name: Configure management VLAN interface
+  cisco.ios.ios_config:
+    parents: "interface Vlan{{ management.vlan }}"
+    lines:
+      - "ip address {{ management.ip }} {{ management.mask }}"
+      - "no shutdown"
+  when: management is defined
+
+- name: Configure DHCP Pools
+  cisco.ios.ios_config:
+    parents: "ip dhcp pool {{ item.name }}"
+    lines:
+      - "network {{ item.network }} {{ item['subnet-mask'] }}"
+      - "default-router {{ item['default-router'] }}"
+      - "dns-server {{ item['dns-server'] | join(' ') }}"
+  loop: "{{ dhcp.pools }}"
+  when: dhcp is defined

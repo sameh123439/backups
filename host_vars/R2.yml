@@ -1,0 +1,94 @@
+hostname: R2
+
+service:
+  password-encryption: true
+
+dhcp:
+  pools:
+    - name: Home1
+      network: 192.168.1.0
+      subnet-mask: 255.255.255.0
+      default-router: 192.168.1.1
+      dns-server:
+        - 8.8.8.8
+
+    - name: Home2
+      network: 192.168.2.0
+      subnet-mask: 255.255.255.0
+      default-router: 192.168.2.1
+      dns-server:
+        - 8.8.8.8
+
+    - name: Home3
+      network: 192.168.3.0
+      subnet-mask: 255.255.255.0
+      default-router: 192.168.3.1
+      dns-server:
+        - 8.8.8.8
+
+interfaces:
+  - name: Ethernet0/0
+    ip-address: 192.168.20.1
+    subnet-mask: 255.255.255.0
+    shutdown: false
+
+  - name: Ethernet0/1
+    ip-address: 192.168.30.1
+    subnet-mask: 255.255.255.0
+    shutdown: false
+
+  - name: Ethernet0/2
+    ip-address: 192.168.10.1
+    subnet-mask: 255.255.255.0
+    vrrp:
+      group: 1
+      virtual-ip: 192.168.10.254
+      priority: 150
+      preempt:
+        delay-minimum: 5
+    shutdown: false
+
+  - name: Ethernet0/2.21
+    encapsulation:
+      type: dot1Q
+      vlan-id: 21
+    ip-address: 192.168.1.1
+    subnet-mask: 255.255.255.0
+    shutdown: false
+
+  - name: Ethernet0/2.22
+    encapsulation:
+      type: dot1Q
+      vlan-id: 22
+    ip-address: 192.168.2.1
+    subnet-mask: 255.255.255.0
+    shutdown: false
+
+  - name: Ethernet0/2.23
+    encapsulation:
+      type: dot1Q
+      vlan-id: 23
+    ip-address: 192.168.3.1
+    subnet-mask: 255.255.255.0
+    shutdown: false
+
+routing:
+  ospf:
+    process-id: 1
+    router-id: 1.1.1.1
+    networks:
+      - network: 192.168.10.0
+        wildcard-mask: 0.0.0.255
+        area: 0
+
+      - network: 192.168.20.0
+        wildcard-mask: 0.0.0.255
+        area: 0
+
+      - network: 192.168.30.0
+        wildcard-mask: 0.0.0.255
+        area: 0
+
+      - network: 192.168.40.0
+        wildcard-mask: 0.0.0.255
+        area: 0

@@ -1,0 +1,86 @@
+hostname: R3
+
+dhcp:
+  pools:
+    - name: Floor1
+      network: 192.168.31.0
+      subnet-mask: 255.255.255.0
+      default-router: 192.168.31.1
+      dns-server:
+        - 8.8.8.8
+
+    - name: Floor2
+      network: 192.168.32.0
+      subnet-mask: 255.255.255.0
+      default-router: 192.168.32.1
+      dns-server:
+        - 8.8.8.8
+
+    - name: Floor3
+      network: 192.168.33.0
+      subnet-mask: 255.255.255.0
+      default-router: 192.168.33.1
+      dns-server:
+        - 8.8.8.8
+
+interfaces:
+  - name: Ethernet0/0
+    ip-address: 192.168.20.3
+    subnet-mask: 255.255.255.0
+    shutdown: false
+
+  - name: Ethernet0/1
+    ip-address: 192.168.40.2
+    subnet-mask: 255.255.255.0
+    vrrp:
+      group: 2
+      virtual-ip: 192.168.40.254
+      priority: 150
+      preempt:
+        delay-minimum: 2
+    shutdown: false
+
+  - name: Ethernet0/1.31
+    encapsulation:
+      type: dot1Q
+      vlan-id: 31
+    ip-address: 192.168.31.1
+    subnet-mask: 255.255.255.0
+    shutdown: false
+
+  - name: Ethernet0/1.32
+    encapsulation:
+      type: dot1Q
+      vlan-id: 32
+    ip-address: 192.168.32.1
+    subnet-mask: 255.255.255.0
+    shutdown: false
+
+  - name: Ethernet0/1.33
+    encapsulation:
+      type: dot1Q
+      vlan-id: 33
+    ip-address: 192.168.33.1
+    subnet-mask: 255.255.255.0
+    shutdown: false
+
+routing:
+  ospf:
+    process-id: 1
+    router-id: 3.3.3.3
+    networks:
+      - network: 192.168.10.0
+        wildcard-mask: 0.0.0.255
+        area: 0
+
+      - network: 192.168.20.0
+        wildcard-mask: 0.0.0.255
+        area: 0
+
+      - network: 192.168.30.0
+        wildcard-mask: 0.0.0.255
+        area: 0
+
+      - network: 192.168.40.0
+        wildcard-mask: 0.0.0.255
+        area: 0

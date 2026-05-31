@@ -1,0 +1,41 @@
+hostname: SW5
+
+vlans:
+  - id: 21
+  - id: 22
+  - id: 23
+  - id: 150
+  - id: 200
+
+spanning_tree:
+  mode: rapid-pvst
+  vlan_priorities:
+    - vlan: 1
+      priority: 24576
+
+management:
+  vlan: 200
+  ip: 192.168.200.1
+  mask: 255.255.255.0
+
+interfaces:
+  - name: Ethernet0/0
+    switchport:
+      mode: trunk
+      trunk:
+        allowed-vlans: "21-23,150,200"
+    shutdown: false
+
+  - name: Ethernet0/1
+    switchport:
+      mode: trunk
+      trunk:
+        allowed-vlans: "21-23,150,200"
+    shutdown: false
+
+  - name: Ethernet0/2
+    switchport:
+      mode: trunk
+      trunk:
+        allowed-vlans: "21-23,150"
+    shutdown: false

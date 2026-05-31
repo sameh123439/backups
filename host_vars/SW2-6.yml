@@ -1,0 +1,19 @@
+hostname: SW2-6
+
+vlans:
+  - id: 33
+
+interfaces:
+  - name: Ethernet0/0
+    switchport:
+      mode: trunk
+      trunk:
+        allowed-vlans: "31-33,103"
+    shutdown: false
+
+  - name: Ethernet0/1
+    switchport:
+      mode: access
+      access:
+        vlan: 33
+    shutdown: false

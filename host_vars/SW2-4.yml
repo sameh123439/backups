@@ -1,0 +1,20 @@
+hostname: SW2-4
+
+vlans:
+  - id: 31
+  - id: 100
+
+interfaces:
+  - name: Ethernet0/0
+    switchport:
+      mode: trunk
+      trunk:
+        allowed-vlans: "31-33,100-101"
+    shutdown: false
+
+  - name: Ethernet0/1
+    switchport:
+      mode: access
+      access:
+        vlan: 31
+    shutdown: false
